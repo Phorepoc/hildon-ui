@@ -1,2 +1,3 @@
 dl/
 *.log
+__pycache__/

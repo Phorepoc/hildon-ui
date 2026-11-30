@@ -4,7 +4,7 @@
 # iterate.sh -- host (Git Bash), from the Symbian-ReverseEngineered checkout: repackage the test, relink, rebuild the ROM, boot it
 # once in QEMU and print the [pheglib] lines. Needs the GLib objects from build_x32.sh in the hildon-wk volume.
 set -u
-H=$(cd "$(dirname "$0")/.." && pwd -W); R=${REPO:-C:/Users/memph/Git/Symbian-ReverseEngineered}
+H=$(cd "$(dirname "$0")/.." && pwd -W); R=${REPO:?REPO = the checkout of the build tree this recipe runs from}
 cd "$R"
 P=${H%/*}
 for r in glib-symbian gtk-symbian dbus-symbian hildon-ui; do
