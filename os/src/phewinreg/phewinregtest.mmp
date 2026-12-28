@@ -1,10 +1,10 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phewinregtest.mmp -- the window registry's self test (hildon-port.md C4)
+// phewinregtest.mmp -- the window registry's self test
 TARGET			phewinregtest.exe
 TARGETTYPE		exe
-UID				0x1000007a 0xE7016B41
+UID				0x1000007a 0xE7016BA2
 // PowerMgmt: the ping test suspends another process's thread (a hung app)
 CAPABILITY		PowerMgmt
 VENDORID		0

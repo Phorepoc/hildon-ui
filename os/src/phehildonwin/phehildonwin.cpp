@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehildonwin.cpp -- the the libhildon demo application: a HildonProgram with a HildonWindow, app menu, pannable area and touch widgets, on phehildon.dll over GTK 2.24 and the Symbian GDK backend (hildon-port.md 7.18)
+// phehildonwin.cpp -- the the libhildon demo application: a HildonProgram with a HildonWindow, app menu, pannable area and touch widgets, on phehildon.dll over GTK 2.24 and the Symbian GDK backend
 // All of the work is in phehildonwin_demo.c, built from the public libhildon API.
 #include <e32std.h>
 #include <e32base.h>

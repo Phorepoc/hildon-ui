@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehildondesktoptest.mmp -- OURS: the gdk-symbian demo application: a real GdkWindow of phegdk.dll. C code (phehildondesktoptest_demo.c, public GDK API only) = prebuilt archive libphehildondesktoptest.a (package_x32.sh).
+// phehildondesktoptest.mmp -- the gdk-symbian demo application: a real GdkWindow of phegdk.dll. C code (phehildondesktoptest_demo.c, public GDK API only) = prebuilt archive libphehildondesktoptest.a (package_x32.sh).
 TARGET			phehildondesktoptest.exe
 TARGETTYPE		exe
 UID				0x1000007a 0xE701578B

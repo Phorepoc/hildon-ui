@@ -10,7 +10,8 @@ import os
 
 from paths import OS_ROOT
 
-_COMMON = dict(allow_wsd=True, static_ctors=True, rtti=False, defs=["__SOFTFP="])
+# own_entry, own_new: the start-up file that is wholly Phorepoc's and no operator new of the system's, see NOTICE
+_COMMON = dict(own_entry=True, own_new=True, allow_wsd=True, static_ctors=True, rtti=False, defs=["__SOFTFP="])
 _RT = [f"thirdparty/x86/cxxrt/{a}.a" for a in ("libphcompat", "libgcc")]
 _DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "os", "data")
 
@@ -47,9 +48,10 @@ COMPONENTS = {
     "phehildonwin": _exe("phehildonwin", ["resource\\phehildonwin\\fonts.conf=.hildon/testdata/phehildonwin_fonts.conf",
                                           "resource\\phehildonwin\\phehildon.rc=.hildon/testdata/phehildon.rc",
                                           "resource\\phehildonwin\\beep.wav=.hildon/testdata/phehildon_beep.wav"]),
-    # the Hildon control panel (its own package, hildon-settings: the menu's "Settings (Hildon)"), its two stand-in applets (docs hildon-port.md 7.104)
+    # the Hildon control panel (its own package, hildon-settings: the menu's "Settings (Hildon)"), its two stand-in applets
     "phehcp": _exe("phehcp", ["resource\\phehcp\\fonts.conf=.hildon/testdata/phehildonwin_fonts.conf",
-                              "resource\\phehcp\\phehildon.rc=.hildon/testdata/phehildon.rc"]
+                              "resource\\phehcp\\phehildon.rc=.hildon/testdata/phehildon.rc",
+                              "resource\\apps\\phehcp_icon.mif=" + os.path.join(OS_ROOT, "src/phehcp/data/phehcp_icon.mif")]
                   + [f"resource\\phehcp\\icons\\hicolor\\{f.replace('/', chr(92))}=" + os.path.join(_DATA, "phehcp/icons/hicolor", f)
                      for f in ("index.theme", "48x48/hildon/general_clock.png", "48x48/hildon/general_globe.png", "48x48/hildon/general_display.png", "48x48/hildon/control_about.png", "48x48/hildon/control_profiles.png", "48x48/hildon/filemanager_unknown_file.png")]),
     "phehcpdatetime": _dll("phehcpdatetime", sym=True),
@@ -57,6 +59,9 @@ COMPONENTS = {
     "phehcpdisplay": _dll("phehcpdisplay", sym=True),
     "phehcpabout": _dll("phehcpabout", sym=True),
     "phehcpprofiles": _dll("phehcpprofiles", sym=True),
+    # the window registry server (core os/inc/phorepoc/phewinreg.h): the programs of the stack publish their windows there; and its self test
+    "phewinreg": dict(mmp=os.path.join(OS_ROOT, "src/phewinreg/phewinreg.mmp"), own_entry=True, own_new=True),
+    "phewinregtest": dict(mmp=os.path.join(OS_ROOT, "src/phewinreg/phewinregtest.mmp")),
     # the clock home widget (its own package, hildon-clock-widget)
     "phehomeclock": _dll("phehomeclock", sym=True),
     # the date home widget (its own package, hildon-date-widget)
@@ -78,3 +83,8 @@ COMPONENTS["phehomestatus"]["rom_data"].append("resource\\hildondesktop\\entries
 # installed, not in a ROM
 for _c in COMPONENTS.values():
     _c.setdefault("sis", True)
+
+# the 64-bit images link cxxrt's x64 archives; ".hildon/..." is the build tree's own architecture
+for _c in COMPONENTS.values():
+    if "x32_archives" in _c:
+        _c["x64_archives"] = [a.replace("thirdparty/x86/", "thirdparty/x64/") for a in _c["x32_archives"]]

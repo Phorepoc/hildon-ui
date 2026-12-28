@@ -14,8 +14,14 @@ extern "C" const char* phe_hcp_res(const char* aRel);
 
 extern "C" void phe_log(const char* aMsg) { RDebug::Printf("%s", aMsg); }
 
+// a step of the start, with the milliseconds since the program's first instruction
+static TUint32 gStart;
+extern "C" void phe_hcp_step(const char* aStep) { RDebug::Printf("[phehcp] +%u ms: %s", User::NTickCount() - gStart, aStep); }
+
 GLDEF_C TInt E32Main()
 	{
+	gStart = User::NTickCount();
+	phe_hcp_step("start");
 	CTrapCleanup* cleanup = CTrapCleanup::New();
 	setenv("FONTCONFIG_FILE", phe_hcp_res("resource/phehcp/fonts.conf"), 1);
 	TInt rc = 0;

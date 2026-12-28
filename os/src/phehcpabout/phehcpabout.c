@@ -1,6 +1,6 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* phehcpabout.c -- OURS, a minimal STAND-IN: the "About device" applet of the Hildon control panel (Fremantle's "About product"), on the real plug-in
+/* phehcpabout.c -- the "About device" applet of the Hildon control panel (Fremantle's "About product"), on the real plug-in
  * interface (hildon-cp-plugin-interface.h). Read only: the software version, the UI language, memory and storage, from the Symbian sources
  * (phehcpabout_sym.cpp). */
 #include <gtk/gtk.h>

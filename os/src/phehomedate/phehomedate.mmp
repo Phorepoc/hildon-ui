@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehomedate.mmp -- OURS: the date home widget (an HDHomePluginItem) for the Hildon Home. Code = prebuilt archive libphehomedate.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehomedate_sym.cpp);
+// phehomedate.mmp -- the date home widget (an HDHomePluginItem) for the Hildon Home. Code = prebuilt archive libphehomedate.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehomedate_sym.cpp);
 // its exports (hd_plugin_module_load / hd_plugin_module_unload) are looked up by name through resource/gmodule/phehomedate.sym (GModule, glib-symbian).
 TARGET			phehomedate.dll
 TARGETTYPE		dll

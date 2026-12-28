@@ -1,8 +1,8 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* phehcpregion.c -- OURS, a minimal STAND-IN: the "Regional settings" applet of the Hildon control panel, on the real plug-in interface (hildon-cp-plugin-interface.h).
+/* phehcpregion.c -- the "Regional settings" applet of the Hildon control panel, on the real plug-in interface (hildon-cp-plugin-interface.h).
  * It sets the system's date format through TLocale (phehcpregion_sym.cpp), the setting the Symbian regional settings change.
- * Replaced by Leste's osso-applet-languageregional once its dependencies are ported (docs hildon-port.md 7.104). */
+ * Replaced by Leste's osso-applet-languageregional once its dependencies are ported. */
 #include <gtk/gtk.h>
 #include <hildon/hildon.h>
 #include "hildon-cp-plugin-interface.h"

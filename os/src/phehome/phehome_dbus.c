@@ -5,7 +5,7 @@
  * (dbus-symbian/recipes/gen_glue.sh, native build; the generated hd-hildon-home-dbus-glue.h is included below). hildon-home's own implementation of the object (hd-hildon-home-dbus.c) needs
  * libosso, the edit-mode menu and the backgrounds subsystem (hildon-thumbnail), which this reduced Home does not have, so the object is ours:
  *   SetBackgroundImage (uri)   works: the image becomes the Home background (phehome_set_background in phehome_main.c)
- *   ShowEditMenu (view)        answers org.freedesktop.DBus.Error.NotSupported: the reduced Home has no edit mode (docs hildon-port.md 7.23) */
+ *   ShowEditMenu (view)        answers org.freedesktop.DBus.Error.NotSupported: the reduced Home has no edit mode */
 #include <string.h>
 #include <spawn.h>
 #include "phe_respath.h"

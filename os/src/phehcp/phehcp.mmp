@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehcp.mmp -- OURS: the Hildon control panel. C code (hildon-control-panel's real sources + phehcp_osso.c) = prebuilt archive libphehcp.a (recipes/build_hcp_x32.sh).
+// phehcp.mmp -- the Hildon control panel. C code (hildon-control-panel's real sources + phehcp_osso.c) = prebuilt archive libphehcp.a (recipes/build_hcp_x32.sh).
 TARGET			phehcp.exe
 TARGETTYPE		exe
 UID				0x1000007a 0xE7016C00
@@ -13,6 +13,9 @@ OS_LAYER_SYSTEMINCLUDE_SYMBIAN
 OS_LAYER_LIBC_SYSTEMINCLUDE
 SOURCEPATH		.
 SOURCE			phehcp.cpp
+SOURCEPATH		../phenew
+SOURCE			phe_new.cpp
+SOURCEPATH		.
 START RESOURCE	phehcp_loc.rss
 HEADER
 TARGETPATH		/resource/apps

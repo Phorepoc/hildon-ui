@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehcpdisplay.mmp -- OURS: the Display applet of the Hildon control panel (a minimal stand-in, docs hildon-port.md 7.104). Code = prebuilt archive libphehcpdisplay.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehcpdisplay_sym.cpp);
+// phehcpdisplay.mmp -- the Display applet of the Hildon control panel. Code = prebuilt archive libphehcpdisplay.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehcpdisplay_sym.cpp);
 // its exports (execute / save_state) are looked up by name through resource/gmodule/phehcpdisplay.sym (GModule, glib-symbian).
 TARGET			phehcpdisplay.dll
 TARGETTYPE		dll

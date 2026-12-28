@@ -1,6 +1,6 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* phehomeclock.c -- OURS: a clock home widget for the Hildon Home (phehome): an HDHomePluginItem of libhildondesktop, loaded by hildon-home's applet manager like
+/* phehomeclock.c -- a clock home widget for the Hildon Home (phehome): an HDHomePluginItem of libhildondesktop, loaded by hildon-home's applet manager like
  * every Maemo home widget. It shows the home time in the system's clock format (phehomeclock_sym.cpp: TTime, TLocale) on a translucent card, updated at each minute. */
 #include <gtk/gtk.h>
 #include <hildon/hildon.h>

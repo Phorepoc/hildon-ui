@@ -183,3 +183,26 @@ const gchar *gconf_entry_get_key (const GConfEntry *e) { return e->key; }
 GConfValueType gconf_value_get_list_type (const GConfValue *v) { (void) v; return GCONF_VALUE_STRING; }                   /* only lists of strings can be stored */
 GSList *gconf_value_get_list (const GConfValue *v) { return ((const Value *) v)->list; }
 const gchar *gconf_value_get_string (const GConfValue *v) { return ((const Value *) v)->s; }
+gboolean gconf_value_get_bool (const GConfValue *v) { return v && v->type == GCONF_VALUE_BOOL ? ((const Value *) v)->b : FALSE; }
+gint gconf_value_get_int (const GConfValue *v) { return v && v->type == GCONF_VALUE_INT ? ((const Value *) v)->i : 0; }
+void gconf_client_remove_dir (GConfClient *c, const gchar *d, GError **e) { (void) c; (void) d; (void) e; }
+void gconf_client_clear_cache (GConfClient *c) { (void) c; }
+
+static GSList *
+keys_below (const gchar *dir)
+{
+  GHashTableIter it; gpointer k, v; GSList *r = NULL; const gsize n = strlen (dir);
+  open_store (); g_hash_table_iter_init (&it, store);
+  while (g_hash_table_iter_next (&it, &k, &v)) if (!strncmp (k, dir, n) && ((const gchar *) k)[n] == '/') r = g_slist_prepend (r, g_strdup (k));
+  return r;
+}
+gboolean gconf_client_dir_exists (GConfClient *c, const gchar *dir, GError **e) { GSList *l = keys_below (dir); const gboolean r = l != NULL; (void) c; (void) e; g_slist_free_full (l, g_free); return r; }
+gboolean
+gconf_client_recursive_unset (GConfClient *c, const gchar *dir, guint flags, GError **e)
+{
+  GSList *l = keys_below (dir), *i;
+  (void) flags;
+  for (i = l; i; i = i->next) gconf_client_unset (c, i->data, e);
+  g_slist_free_full (l, g_free);
+  return TRUE;
+}

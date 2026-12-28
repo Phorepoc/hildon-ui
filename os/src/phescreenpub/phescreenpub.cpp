@@ -145,7 +145,7 @@ TBool CScreenPub::CopyDamage(TRect& aRect)
 
 void CScreenPub::UpdateTitle()
 	{
-	// the watched app's task group, as the ping (a focused helper group or dialog has no caption of its own, hildon-port.md 7.51.22)
+	// the watched app's task group, as the ping (a focused helper group or dialog has no caption of its own)
 	const TInt wg = iAppTid.Id() ? AppWindowGroup(iAppTid) : iWs.GetFocusWindowGroup(iScreen);
 	if (wg <= 0)
 		return;
@@ -235,7 +235,7 @@ void CScreenPub::InjectPointer(const TPheWinPointer& aEv)
 		}
 	}
 
-// a frame's ping (its "not responding" decoration, hildon-port.md 7.51.12): a classic app has no registry session to answer it, so
+// a frame's ping (its "not responding" decoration): a classic app has no registry session to answer it, so
 // the publisher answers for the app in front on this screen -- while that window group's owning thread is alive. (2010 has no
 // responsiveness probe for a classic app: a hung but living app is not detected here; a dead or missing one is never answered.)
 void CScreenPub::AnswerPing()
@@ -244,8 +244,8 @@ void CScreenPub::AnswerPing()
 	// the app's thread (WSERV completes its event request). A responsive app runs its event loop and takes that signal at once, so
 	// at the next ping (the frame pings every 2 s) its request count is back to <= 0. A count still above 0 means the thread has
 	// not returned to its scheduler since: busy, or blocked on something else. That ping goes unanswered, and the frame shows
-	// "not responding" once the oldest unanswered ping is old enough (hildon-port.md 7.51.19)
-	// the watched app's own task group, not the focus group (that can be the app's helper group, hildon-port.md 7.51.21)
+	// "not responding" once the oldest unanswered ping is old enough
+	// the watched app's own task group, not the focus group (that can be the app's helper group)
 	const TInt wg = iAppTid.Id() ? AppWindowGroup(iAppTid) : iWs.GetFocusWindowGroup(iScreen);
 	TThreadId id;
 	TBool alive = EFalse, stuck = EFalse;
@@ -277,7 +277,7 @@ void CScreenPub::AnswerPing()
 	}
 
 // a frame that composites this window shows the screen itself: the display driver then stops copying the screen into its
-// framebuffer tile (hildon-port.md 7.51.19); the tile comes back when no frame composites it
+// framebuffer tile; the tile comes back when no frame composites it
 void CScreenPub::UpdateTile()
 	{
 	TPheWinInfo list[16];
@@ -312,7 +312,7 @@ TInt CScreenPub::AppWindowGroup(TThreadId aApp)
 			if (iWs.GetWindowGroupClientThreadId(ids->At(i), t) != KErrNone || t != aApp)
 				continue;
 			// an app thread can own more than one window group (an Avkon app has a helper group too); the task is the one
-			// whose name carries the app UID and is not hidden -- what TApaTaskList::FindApp matches (hildon-port.md 7.51.21)
+			// whose name carries the app UID and is not hidden -- what TApaTaskList::FindApp matches
 			if (!any)
 				any = ids->At(i);
 			CApaWindowGroupName* name = NULL;

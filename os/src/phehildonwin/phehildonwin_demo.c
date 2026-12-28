@@ -131,7 +131,7 @@ phe_hildon_demo_main (void)
   b = hildon_button_new_with_text (HILDON_SIZE_FINGER_HEIGHT | HILDON_SIZE_AUTO_WIDTH, HILDON_BUTTON_ARRANGEMENT_VERTICAL, "A HildonButton", "title above, value below");
   g_signal_connect (b, "clicked", G_CALLBACK (on_button), NULL); gtk_box_pack_start (GTK_BOX (vbox), b, FALSE, FALSE, 0);
   picker = hildon_picker_button_new (HILDON_SIZE_FINGER_HEIGHT | HILDON_SIZE_AUTO_WIDTH, HILDON_BUTTON_ARRANGEMENT_VERTICAL); hildon_button_set_title (HILDON_BUTTON (picker), "A HildonPickerButton");
-  selector = hildon_touch_selector_new_text (); hildon_touch_selector_append_text (HILDON_TOUCH_SELECTOR (selector), "Symbian"); hildon_touch_selector_append_text (HILDON_TOUCH_SELECTOR (selector), "Maemo");
+  selector = hildon_touch_selector_new_text (); hildon_touch_selector_append_text (HILDON_TOUCH_SELECTOR (selector), "Phorepoc"); hildon_touch_selector_append_text (HILDON_TOUCH_SELECTOR (selector), "Maemo");
   hildon_touch_selector_append_text (HILDON_TOUCH_SELECTOR (selector), "Hildon"); hildon_picker_button_set_selector (HILDON_PICKER_BUTTON (picker), HILDON_TOUCH_SELECTOR (selector));
   hildon_picker_button_set_active (HILDON_PICKER_BUTTON (picker), 2); g_signal_connect (picker, "value-changed", G_CALLBACK (on_picked), NULL); gtk_box_pack_start (GTK_BOX (vbox), picker, FALSE, FALSE, 0);
   w = hildon_entry_new (HILDON_SIZE_FINGER_HEIGHT | HILDON_SIZE_AUTO_WIDTH); hildon_entry_set_placeholder (HILDON_ENTRY (w), "A HildonEntry"); gtk_box_pack_start (GTK_BOX (vbox), w, FALSE, FALSE, 0);

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: BSD-2-Clause
 //
 // phehangtest.cpp -- a classic (Avkon) test app that hangs on request: the "not responding" path of a classic app shown as a
-// window (hildon-port.md 7.51.20). Options > "Hang" busy-loops in the UI thread forever, so the app stops running its event
+// window. Options > "Hang" busy-loops in the UI thread forever, so the app stops running its event
 // loop while its thread stays alive. For scripted runs, a document name "hang<seconds>" (phescreenlaunch window
 // phehangtest.exe hang30) hangs the same way after that many seconds.
 #include <e32debug.h>

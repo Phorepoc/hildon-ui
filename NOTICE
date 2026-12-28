@@ -3,6 +3,11 @@ Copyright The Phorepoc Authors (see AUTHORS). Phorepoc's files (os/src, recipes,
 
 Libraries built here, each in its own replaceable DLL, downloaded and never copied into this repository (recipes/pins.sh); licence texts are in LICENSES/:
   - libhildon, libhildondesktop, hildon-home (applet manager): LGPL-2.1 (LICENSES/libhildon-COPYING.txt)
+  - sapwood, the theme engine: LGPL-2.1 (LICENSES/libhildon-COPYING.txt)
   - hildon-control-panel (the Hildon settings package): LGPL-2.1 (LICENSES/hildon-control-panel-COPYING.txt)
+
+The programs and libraries are compiled against the headers of Phorepoc's core, the operating system, which are under EPL-1.0 or EPL-2.0; the inline functions of those headers that a program uses are compiled into it.
+
+Start-up code compiled in from Phorepoc's core: xu_dll_own.cpp, xu_exe_own.cpp and xu_image.cpp, EPL-2.0 or GPL-2.0-or-later. No file under EPL-1.0 only is compiled in; inline functions of the system's headers are.
 
 The package installs LICENSE, NOTICE, SOURCE-OFFER.txt and LICENSES/* to \resource\hildon-ui\licences\.

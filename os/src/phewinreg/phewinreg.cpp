@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phewinreg.cpp -- the window registry server (hildon-port.md C4; the protocol is phewinreg.h). One CServer2, the window
+// phewinreg.cpp -- the window registry server (the protocol is phewinreg.h). One CServer2, the window
 // records in registration order, one pending change notification per session. Content updates only record the owner's
 // FBSERV bitmap handle and damage: the frame process duplicates the bitmap (CFbsBitmap::Duplicate) when it imports it.
 // Exits when the last session closes and no window is left, as transient servers do.
@@ -11,6 +11,7 @@
 #include <fbs.h>
 #include <apgcli.h>
 #include <akniconutils.h>
+#include <AknIconSrvClient.h>
 #include "phewinreg.h"
 
 class CRegSession;
@@ -20,7 +21,7 @@ class CRegServer : public CServer2
 public:
 	CRegServer() : CServer2(EPriorityStandard, ESharableSessions) {}
 	~CRegServer() { iWins.Close(); iApps.Close(); iIconBmps.ResetAndDestroy(); if (iFbs) RFbsSession::Disconnect(); }
-	// the launch API (hildon-port.md 7.51.23): the launchable apps, built at the first Apps / Open call; the icons are owned here
+	// the launch API: the launchable apps, built at the first Apps / Open call; the icons are owned here
 	RArray<TPheWinApp> iApps;
 	RPointerArray<CFbsBitmap> iIconBmps;
 	TBool iAppsBuilt = EFalse;
@@ -29,7 +30,7 @@ public:
 	void LoadIconL(TPheWinApp& aApp, RApaLsSession& aLs);
 	CSession2* NewSessionL(const TVersion& aVersion, const RMessage2& aMessage) const;
 	void Changed();
-	void ContentChanged();
+	void ContentChanged(TInt aId);
 	void SessionOpened() { ++iSessions; }
 	void SessionClosed(CRegSession* aSession);
 	void SubsChanged(const CRegSession* aOwner);
@@ -114,8 +115,30 @@ public:
 			}
 		}
 	TInt iSubSerial = 0;			// moves when a subscription to one of this session's windows changes
-	struct TSub { TInt iId; TInt iMode; };
+	struct TSub { TInt iId; TInt iMode; TBool iNews; };		// iNews: a new frame that ContentNext has not named yet
 	RArray<TSub> iSubs;				// this session's subscriptions (a frame process)
+	RMessagePtr2 iContentNext;		// a compositor waiting for the next window with a new frame
+	TInt iLastNamed = 0;			// the window ContentNext named last: the search starts behind it, so that a busy window hides no other
+	void DeliverContent()
+		{
+		const TInt n = iSubs.Count();
+		if (iContentNext.IsNull() || !n)
+			return;
+		TInt first = 0;
+		for (TInt s = 0; s < n; ++s)
+			if (iSubs[s].iId == iLastNamed)
+				first = s + 1;
+		for (TInt k = 0; k < n; ++k)
+			{
+			TSub& s = iSubs[(first + k) % n];
+			if (!s.iNews)
+				continue;
+			s.iNews = EFalse;
+			iLastNamed = s.iId;
+			iContentNext.Complete(s.iId);
+			return;
+			}
+		}
 private:
 	CRegServer& Server() const { return *static_cast<CRegServer*>(const_cast<CServer2*>(CSession2::Server())); }
 	TBool Subscribed(TInt aId) const
@@ -220,6 +243,7 @@ void CRegServer::BuildAppsL()
 	RApaLsSession ls;
 	User::LeaveIfError(ls.Connect());
 	CleanupClosePushL(ls);
+	User::LeaveIfError(RAknIconSrvClient::Connect());	// this program has no UI environment that did it: without it CreateIconL reads a null pointer
 	User::LeaveIfError(ls.GetAllApps());
 	TApaAppInfo info;
 	TInt icons = 0, firstErr = KErrNone;
@@ -249,8 +273,8 @@ void CRegServer::BuildAppsL()
 	RDebug::Printf("[phewinreg] apps: %d launchable, %d with an icon (first icon error %d)", iApps.Count(), icons, firstErr);
 	}
 
-// a content-only update: every compositor waiting for one hears the new tick
-void CRegServer::ContentChanged()
+// a content-only update of window aId: every compositor waiting for one hears the new tick, those subscribed to the window hear which it is
+void CRegServer::ContentChanged(TInt aId)
 	{
 	++iContentTicks;
 	iSessionIter.SetToFirst();
@@ -259,6 +283,13 @@ void CRegServer::ContentChanged()
 		CRegSession* r = static_cast<CRegSession*>(s);
 		if (!r->iContentNotify.IsNull() && r->iContentSeen != iContentTicks)
 			r->iContentNotify.Complete((TInt)iContentTicks);
+		for (TInt i = 0; i < r->iSubs.Count(); ++i)
+			if (r->iSubs[i].iId == aId)
+				{
+				r->iSubs[i].iNews = ETrue;
+				r->DeliverContent();
+				break;
+				}
 		}
 	}
 
@@ -300,6 +331,7 @@ void CRegServer::SessionClosed(CRegSession* aSession)
 			}
 	aSession->iWatch = RMessagePtr2();
 	aSession->iAction = RMessagePtr2();
+	aSession->iContentNext = RMessagePtr2();
 	aSession->iContentNotify = RMessagePtr2();		// (the kernel completes a closing session's messages)
 	while (aSession->iSubs.Count())
 		Unsubscribe(aSession, aSession->iSubs.Count() - 1);
@@ -380,8 +412,9 @@ void CRegSession::ServiceL(const RMessage2& aMessage)
 		TPckgBuf<TRect> d;
 		aMessage.ReadL(2, d);
 		TPheWinInfo& cur = srv.iWins[i].iInfo;
+		const TInt id = cur.iId;
 		// a GPU window's next frame (same token, no bitmap) changes nothing a compositor has to re-read: only the content tick moves
-		// (hildon-port.md 7.49); a new token or a bitmap is a registry change (the compositor lists again)
+		//; a new token or a bitmap is a registry change (the compositor lists again)
 		const TBool contentOnly = aMessage.Int3() != 0 && aMessage.Int3() == cur.iGpuToken && aMessage.Int1() == 0;
 		cur.iBitmap = aMessage.Int1();
 		cur.iDamage = d();
@@ -389,7 +422,7 @@ void CRegSession::ServiceL(const RMessage2& aMessage)
 		++cur.iContentSerial;
 		aMessage.Complete(cur.iSubscribers);		// how many subscribed to this window
 		if (contentOnly)
-			srv.ContentChanged();
+			srv.ContentChanged(id);
 		else
 			srv.Changed();
 		return;
@@ -430,6 +463,16 @@ void CRegSession::ServiceL(const RMessage2& aMessage)
 		if (iContentSeen && iContentSeen != srv.iContentTicks) { aMessage.Complete((TInt)srv.iContentTicks); return; }
 		iContentNotify = aMessage;
 		return;
+	case EPheWinContentNext:
+		if (!iContentNext.IsNull()) { aMessage.Complete(KErrInUse); return; }
+		iContentNext = aMessage;
+		DeliverContent();
+		return;
+	case EPheWinContentNextCancel:
+		if (!iContentNext.IsNull())
+			iContentNext.Complete(KErrCancel);
+		aMessage.Complete(KErrNone);
+		return;
 	case EPheWinNotifyCancel:
 		if (!iNotify.IsNull())
 			iNotify.Complete(KErrCancel);
@@ -462,7 +505,7 @@ void CRegSession::ServiceL(const RMessage2& aMessage)
 			}
 		if (mode != EPheWinUnsubscribe)
 			{
-			const TSub sub = { id, mode };
+			const TSub sub = { id, mode, EFalse };
 			iSubs.AppendL(sub);
 			TPheWinInfo& w = srv.iWins[i].iInfo;
 			++w.iSubscribers;
@@ -727,9 +770,12 @@ static void RunL()
 	if (r == KErrAlreadyExists) { RProcess::Rendezvous(r); CleanupStack::PopAndDestroy(2); return; }
 	User::LeaveIfError(r);
 	User::RenameThread(KPheWinRegServer);
+	const TInt d = RProperty::Define(KPheWinRegPropertyUp, RProperty::EInt, TSecurityPolicy(TSecurityPolicy::EAlwaysPass), TSecurityPolicy(TSecureId(KPheWinRegPropertyCat)));
+	const TInt u = RProperty::Set(TUid::Uid(KPheWinRegPropertyCat), KPheWinRegPropertyUp, 1);
 	RProcess::Rendezvous(KErrNone);
-	RDebug::Printf("[phewinreg] up");
+	RDebug::Printf("[phewinreg] up (property %d %d)", d, u);
 	CActiveScheduler::Start();
+	RProperty::Set(TUid::Uid(KPheWinRegPropertyCat), KPheWinRegPropertyUp, 0);
 	RDebug::Printf("[phewinreg] last session gone: exit");
 	CleanupStack::PopAndDestroy(2);
 	}

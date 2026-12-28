@@ -19,11 +19,29 @@ phe_theme_replace (gchar *text, const char *from, const char *to)
   return out;
 }
 
+/* the title bar of a dialog, which on Maemo the window manager paints: the theme's dialog colours and font (gtk-symbian, gdksymbian.h) */
+extern void gdk_symbian_set_dialog_frame (gint title_height, void (*draw) (cairo_t *cr, gint width, gint height, const gchar *title));
+static void
+phe_dialog_title (cairo_t *cr, gint width, gint height, const gchar *title)
+{
+  GtkStyle *st = gtk_rc_get_style_by_paths (gtk_settings_get_default (), "GtkDialog", "GtkDialog", GTK_TYPE_DIALOG);
+  PangoLayout *l = pango_cairo_create_layout (cr); gint th = 0;
+  if (!st) st = gtk_widget_get_default_style ();
+  gdk_cairo_set_source_color (cr, &st->bg[GTK_STATE_NORMAL]); cairo_paint (cr);
+  if (st->font_desc) pango_layout_set_font_description (l, st->font_desc);
+  pango_layout_set_text (l, title, -1); pango_layout_set_alignment (l, PANGO_ALIGN_CENTER);
+  pango_layout_set_width (l, (width - 32) * PANGO_SCALE); pango_layout_set_ellipsize (l, PANGO_ELLIPSIZE_END);
+  pango_layout_get_pixel_size (l, NULL, &th);
+  gdk_cairo_set_source_color (cr, &st->fg[GTK_STATE_NORMAL]); cairo_move_to (cr, 16, (height - th) / 2); pango_cairo_show_layout (cr, l);
+  g_object_unref (l);
+}
+
 static inline gboolean
 phe_theme_load (void (*log) (const char *))
 {
   const char *rc = phe_res ("resource/gtk/themes/alpha/gtk-2.0/gtkrc"); gchar *text = NULL, *m;
   char root[4];
+  gdk_symbian_set_dialog_frame (48, phe_dialog_title);
   if (rc[0] == 'z' && access (rc, F_OK) != 0) return FALSE;
   if (!g_file_get_contents (rc, &text, NULL, NULL)) return FALSE;
   root[0] = rc[0]; root[1] = 58; root[2] = 47; root[3] = 0;

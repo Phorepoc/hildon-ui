@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehomestatus.mmp -- OURS: the device status home widget (an HDHomePluginItem) for the Hildon Home. Code = prebuilt archive libphehomestatus.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehomestatus_sym.cpp);
+// phehomestatus.mmp -- the device status home widget (an HDHomePluginItem) for the Hildon Home. Code = prebuilt archive libphehomestatus.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehomestatus_sym.cpp);
 // its exports (hd_plugin_module_load / hd_plugin_module_unload) are looked up by name through resource/gmodule/phehomestatus.sym (GModule, glib-symbian).
 TARGET			phehomestatus.dll
 TARGETTYPE		dll

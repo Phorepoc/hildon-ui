@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright The Phorepoc Authors
 # SPDX-License-Identifier: BSD-2-Clause
-# build_hcp_x32.sh -- IN phorepoc-x86 (volume at /wk, this repo at /h, siblings at /glib /gtk /dbus): the Hildon control panel, its applets and the clock home widget.
+# build_hcp_x32.sh -- in the build container: the Hildon control panel, its applets and the clock home widget.
 #  libphehcp.a = the REAL hildon-control-panel (github.com/maemo-leste/hildon-control-panel at the commit pinned in pins.sh, LGPL-2.1, cloned into dl/hildon-control-panel),
 #    compiled unmodified with MAEMO_TOOLS off (no codelockui / operator tools), + our libosso calls and start (os/src/phehcp/phehcp_osso.c; shims/libosso.h, shims/dlfcn.h over GModule)
 #  libphehcpdatetime.a, libphehcpregion.a = the two stand-in applets (os/src/phehcp*), libphehomeclock.a = the clock home widget (os/src/phehomeclock)

@@ -12,5 +12,5 @@ RESOURCE RSS_SIGNATURE { }
 RESOURCE LOCALISABLE_APP_INFO r_phehcp_localisable_app_info
 	{
 	short_caption = "Settings (Hildon)";
-	caption_and_icon = CAPTION_AND_ICON_INFO { caption = "Settings (Hildon)"; number_of_icons = 0; };
+	caption_and_icon = CAPTION_AND_ICON_INFO { caption = "Settings (Hildon)"; number_of_icons = 1; icon_file = "\\resource\\apps\\phehcp_icon.mif"; };
 	}

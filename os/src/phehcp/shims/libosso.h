@@ -1,6 +1,6 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* libosso.h -- OURS: the part of libosso (Maemo's application framework library) that hildon-control-panel and its applets use, implemented in phehcp_osso.c.
+/* libosso.h -- the part of libosso (Maemo's application framework library) that hildon-control-panel and its applets use, implemented in phehcp_osso.c.
  * A context is a small struct; the state is one file in the program's private directory; the RPC default handler and the hardware-state callback are recorded but
  * not driven yet (no session-bus name is taken: the control panel is started from the application menu, not over D-Bus). Types and constants follow
  * the libosso API so the real sources compile unmodified. */

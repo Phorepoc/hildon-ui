@@ -4,7 +4,7 @@
 # gen_defs.py <archive dir> <out os/src dir> -- the frozen-ordinal .def files of this repository's DLLs, from nm of the static archives.
 # A DLL exports (a) every public name (g_*, glib_*) its archive defines and (b) every other defined global that one of the OTHER
 # archives (or the test) needs from it. Ordinals are assigned in sorted order: the first freeze. Data symbols get DATA.
-# Run in the phorepoc-x86 image. Re-running on changed archives renumbers: from the first release on, extend the .def by hand.
+# Runs in the build container. Re-running on changed archives renumbers: from the first release on, extend the .def by hand.
 import re, subprocess, sys, os
 adir, out = sys.argv[1:3]
 LIBS = [("phehildon", "libphehildon.a"), ("phehildondesktop", "libphehildondesktop.a")]

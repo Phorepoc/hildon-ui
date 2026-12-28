@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehcpregion.mmp -- OURS: the Regional settings applet of the Hildon control panel (a minimal stand-in, docs hildon-port.md 7.104). Code = prebuilt archive libphehcpregion.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehcpregion_sym.cpp);
+// phehcpregion.mmp -- the Regional settings applet of the Hildon control panel. Code = prebuilt archive libphehcpregion.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehcpregion_sym.cpp);
 // its exports (execute / save_state) are looked up by name through resource/gmodule/phehcpregion.sym (GModule, glib-symbian).
 TARGET			phehcpregion.dll
 TARGETTYPE		dll

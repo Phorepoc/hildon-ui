@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehcpabout.mmp -- OURS: the About device applet of the Hildon control panel (a minimal stand-in, docs hildon-port.md 7.104). Code = prebuilt archive libphehcpabout.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehcpabout_sym.cpp);
+// phehcpabout.mmp -- the About device applet of the Hildon control panel. Code = prebuilt archive libphehcpabout.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehcpabout_sym.cpp);
 // its exports (execute / save_state) are looked up by name through resource/gmodule/phehcpabout.sym (GModule, glib-symbian).
 TARGET			phehcpabout.dll
 TARGETTYPE		dll

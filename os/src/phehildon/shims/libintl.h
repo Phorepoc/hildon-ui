@@ -15,7 +15,7 @@ phe_intl_english (const char *msgid)
     { "wdgt_va_date_long", "%A %e %B %Y" }, { "wdgt_va_12h_time_am", "%l:%M am" }, { "wdgt_va_12h_time_pm", "%l:%M pm" }, { "wdgt_va_24h_time", "%H:%M" },
     { "wdgt_va_am", "am" }, { "wdgt_va_pm", "pm" }, { "wdgt_va_12h_hours", "%l" }, { "wdgt_va_24h_hours", "%H" }, { "wdgt_va_minutes", "%M" },
     { "wdgt_va_month", "%B" }, { "wdgt_va_day_numeric", "%d" }, { "wdgt_va_year", "%Y" },
-    { "copa_ia_extras", "Extras" }, { "copa_ia_personalisation", "Personalisation" }, { "copa_ia_connectivity", "Connectivity" }, { "copa_ia_general", "General" },
+    { "copa_ap_cp_name", "Settings" }, { "copa_ia_extras", "Extras" }, { "copa_ia_personalisation", "Personalisation" }, { "copa_ia_connectivity", "Connectivity" }, { "copa_ia_general", "General" },
   };
   unsigned i;
   if (msgid && (msgid[0] == 'w' || msgid[0] == 'c'))

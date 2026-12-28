@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehomeclock.mmp -- OURS: the clock home widget (an HDHomePluginItem) for the Hildon Home. Code = prebuilt archive libphehomeclock.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehomeclock_sym.cpp);
+// phehomeclock.mmp -- the clock home widget (an HDHomePluginItem) for the Hildon Home. Code = prebuilt archive libphehomeclock.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehomeclock_sym.cpp);
 // its exports (hd_plugin_module_load / hd_plugin_module_unload) are looked up by name through resource/gmodule/phehomeclock.sym (GModule, glib-symbian).
 TARGET			phehomeclock.dll
 TARGETTYPE		dll

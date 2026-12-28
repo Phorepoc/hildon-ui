@@ -1,6 +1,6 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* phehomedate.c -- OURS: a date home widget for the Hildon Home (phehome), a calendar sheet: the month on a coloured band, the day of the month large, the
+/* phehomedate.c -- a date home widget for the Hildon Home (phehome), a calendar sheet: the month on a coloured band, the day of the month large, the
  * weekday below. An HDHomePluginItem of libhildondesktop, loaded by hildon-home's applet manager like every Maemo home widget; the date comes from the
  * home time (phehomedate_sym.cpp: TTime). Drawn entirely in code (cairo + pango), no image files. */
 #include <gtk/gtk.h>

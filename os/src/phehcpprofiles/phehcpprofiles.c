@@ -1,6 +1,6 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* phehcpprofiles.c -- OURS, a minimal STAND-IN: the "Profiles" applet of the Hildon control panel, on the real plug-in interface
+/* phehcpprofiles.c -- the "Profiles" applet of the Hildon control panel, on the real plug-in interface
  * (hildon-cp-plugin-interface.h). It switches the active Symbian profile (General, Silent, Meeting, ...) through the Profiles engine
  * (phehcpprofiles_sym.cpp), as the Symbian Profiles application does; the status bar and the ringing / warning tones follow it.
  * Fremantle kept General / Silent in its "Profiles" applet; the per-profile tones stay in the Symbian Profiles application. */

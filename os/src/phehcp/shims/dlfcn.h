@@ -1,6 +1,6 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* dlfcn.h -- OURS: dlopen / dlsym for hildon-control-panel's applet loader (hcp-app.c), over GModule (glib-symbian). The .desktop entry's
+/* dlfcn.h -- dlopen / dlsym for hildon-control-panel's applet loader (hcp-app.c), over GModule (glib-symbian). The .desktop entry's
  * X-control-panel-plugin "phehcpdatetime.so" is the DLL phehcpdatetime.dll; its names resolve through its symbol table (resource/gmodule/<dll>.sym). */
 #ifndef PHE_HCP_DLFCN_H
 #define PHE_HCP_DLFCN_H
@@ -8,7 +8,7 @@
 #define RTLD_LAZY 1
 #define RTLD_NOW 2
 extern void phe_log (const char *msg);
-/* each applet load is logged (an applet that does not open: hildon-port.md 7.113) */
+/* each applet load is logged */
 static inline void *dlopen (const char *path, int flags)
 {
   GModule *m = g_module_open (path, G_MODULE_BIND_LAZY); gchar *t;

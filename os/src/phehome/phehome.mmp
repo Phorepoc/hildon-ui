@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehome.mmp -- OURS: the Home process. C code (phehome_main.c + hildon-home's hd-applet-manager.c and hd-widgets.c) = prebuilt archive libphehome.a (recipes/build_hildonhome_x32.sh).
+// phehome.mmp -- the Home process. C code (phehome_main.c + hildon-home's hd-applet-manager.c and hd-widgets.c) = prebuilt archive libphehome.a (recipes/build_hildonhome_x32.sh).
 TARGET			phehome.exe
 TARGETTYPE		exe
 UID				0x1000007a 0xE7015791

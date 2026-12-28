@@ -3,7 +3,7 @@
 /* phe_picker_center.h -- included (-include) into hildon-picker-dialog.c only. The dialog centres its selector on the selected rows in
    its show handler; there the columns have no size yet (the pannable areas' adjustments are empty), hildon_pannable_area_scroll_to
    returns early, and the date picker opened at 1970-01-01. On Maemo the window manager's configure round trip comes first. The centring
-   is done again once every column's pannable area has a scroll range (checked every 50 ms, for 1 s at most) (hildon-port.md 7.114). */
+   is done again once every column's pannable area has a scroll range (checked every 50 ms, for 1 s at most). */
 #ifndef PHE_PICKER_CENTER_H
 #define PHE_PICKER_CENTER_H
 #include <gtk/gtk.h>

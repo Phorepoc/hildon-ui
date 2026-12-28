@@ -1,6 +1,6 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* phehcp_osso.c -- OURS: the libosso calls of hildon-control-panel (shims/libosso.h), and the start of the control panel process (phe_hcp_start). */
+/* phehcp_osso.c -- the libosso calls of hildon-control-panel (shims/libosso.h), and the start of the control panel process (phe_hcp_start). */
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -12,8 +12,11 @@
 #include "phe_respath.h"
 #include "phe_theme.h"
 #include "hcp-program.h"
+#include "hcp-grid.h"
 
 extern void phe_log (const char *msg);
+extern void phe_hcp_step (const char *step);
+extern int FcInit (void);
 extern int phe_hcp_main (int argc, char **argv);   /* hildon-control-panel's main (hcp-main.c, its main renamed) */
 
 const char *phe_hcp_res (const char *rel) { return phe_res (rel); }
@@ -21,6 +24,7 @@ const char *phe_hcp_res (const char *rel) { return phe_res (rel); }
 /* hcp-main.c calls hildon_init () right after gtk_init (): the theme is loaded there (it is built with -Dhildon_init=phe_hcp_hildon_init) */
 /* On Maemo the window manager maximises a stackable window; here nothing does, and the control panel (unlike the demo, which sets its size) stayed 584 px high with an unpainted strip
  * below it. hcp-program.c's gtk_widget_show_all (the build renames it, shims/phe_hcp_show.h) comes here: a stackable window gets the screen size before it is shown. */
+static gboolean phe_hcp_drawn (gpointer d) { (void) d; phe_hcp_step ("first drawing done"); return FALSE; }
 #undef gtk_widget_show_all
 void
 phe_hcp_show_all (GtkWidget *w)
@@ -29,13 +33,16 @@ phe_hcp_show_all (GtkWidget *w)
     gtk_window_set_default_size (GTK_WINDOW (w), gdk_screen_get_width (gdk_screen_get_default ()), gdk_screen_get_height (gdk_screen_get_default ()));
     phe_log ("[phehcp] stackable window: default size = the screen");
   }
+  phe_hcp_step ("window built");
   gtk_widget_show_all (w);
+  phe_hcp_step ("window shown");
+  g_idle_add_full (G_PRIORITY_LOW, phe_hcp_drawn, NULL, NULL);
 }
 
 /* hcp-app-view.c's grid item width (shims/phe_hcp_itemwidth.h): the N900 portrait width (432 px) at most the screen width less the
    window's margins, so the grid never overflows the pannable area sideways (a tap scrolled it, the icons went off the left edge) */
 /* Trace (the marker file c:/data/phegdk.trace): where the grid's inner (bin) window sits and the pannable area's scroll values, at each
-   expose and around an activation -- the grid repaints blank after a tap (hildon-port.md 7.112) */
+   expose and around an activation -- the grid repaints blank after a tap */
 static void
 phe_hcp_trace_view (GtkWidget *w, const char *when)
 {
@@ -70,9 +77,10 @@ phe_hcp_set_item_width (GtkIconView *view, gint width)
   gint max = gdk_screen_get_width (gdk_screen_get_default ()) - 3 * HILDON_MARGIN_DOUBLE;
   if (max > 0 && width > max) width = max;
   gtk_icon_view_set_item_width (view, width);
+  g_object_set_data (G_OBJECT (view), "phe-width", view);
   /* hcp-grid packs its own cells (no set_text_column), so GTK's adjust_wrap_width never bounds the label: a label wider than the rest of
      the item ("Regional settings") made the item span two columns (640 px in a 328 px grid), and the press's scroll-to-item then moved
-     the grid 312 px left -- the blank grid after a tap (hildon-port.md 7.113). The label gets the width left beside the icon. */
+     the grid 312 px left -- the blank grid after a tap. The label gets the width left beside the icon. */
   {
     GList *cells = gtk_cell_layout_get_cells (GTK_CELL_LAYOUT (view)), *l; gint pix = 0, xpad = 0;
     for (l = cells; l; l = l->next)
@@ -92,15 +100,28 @@ phe_hcp_set_item_width (GtkIconView *view, gint width)
   }
 }
 
+/* hcp-app-view.c's hcp_grid_refresh_icons (shims/phe_hcp_itemwidth.h): not before the grid has its number of columns and with it its item width */
+void
+phe_hcp_refresh_icons (HCPGrid *grid)
+{
+  if (g_object_get_data (G_OBJECT (grid), "phe-width")) hcp_grid_refresh_icons (grid);
+}
+
 void
 phe_hcp_hildon_init (void)
 {
+  phe_hcp_step ("GTK up");
+  FcInit ();
+  phe_hcp_step ("fontconfig up");
   hildon_init ();
+  phe_hcp_step ("libhildon up");
   if (!phe_theme_load (phe_log)) gtk_rc_parse (phe_res ("resource/phehcp/phehildon.rc"));
+  phe_hcp_step ("theme parsed");
   { /* the applets' icons (general_clock, ...): our own icon theme in resource/phehcp/icons/hicolor, on whichever drive the package went to */
     gchar *idx = g_strdup (phe_res ("resource/phehcp/icons/hicolor/index.theme")), *dir = g_path_get_dirname (idx), *top = g_path_get_dirname (dir);
     gtk_icon_theme_append_search_path (gtk_icon_theme_get_default (), top);
     g_free (idx); g_free (dir); g_free (top); }
+  phe_hcp_step ("theme loaded");
 }
 
 struct osso_af_context_t {
@@ -158,7 +179,7 @@ osso_state_read (osso_context_t *o, osso_state_t *state)
   p = state_path (o);
   if (!g_file_get_contents (p, &data, &len, NULL)) { g_free (p); return OSSO_ERROR_NO_STATE; }
   /* the state is read once: libosso keeps it in tmpfs, gone at the next boot. Kept on C:, a state saved while an applet ran
-     ("Execute" true) came back after a reboot (hildon-port.md 7.113) */
+     ("Execute" true) came back after a reboot */
   g_remove (p);
   g_free (p);
   { /* hildon-control-panel restores "Execute" but its relaunch of the saved applet is disabled upstream (hcp_window_size_allocate,
@@ -215,6 +236,7 @@ phe_hcp_start (void)
   static char arg0[] = "controlpanel";
   char *argv[] = { arg0, NULL };
   set_default_categories ();
+  phe_hcp_step ("settings read");
   phe_log ("[phehcp] hildon-control-panel starting");
   return phe_hcp_main (1, argv);
 }

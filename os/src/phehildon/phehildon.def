@@ -4,7 +4,7 @@ EXPORTS
 	gdk_x11_get_xatom_by_name_for_display @ 3 NONAME
 	gdk_x11_screen_supports_net_wm_hint @ 4 NONAME
 	gdk_x11_xatom_to_atom @ 5 NONAME
-	gtk_invalid_input_type_get_type @ 6 NONAME
+	gtk_invalid_input_type_get_type @ 6 NONAME ABSENT
 	hildon_app_menu_add_filter @ 7 NONAME
 	hildon_app_menu_append @ 8 NONAME
 	hildon_app_menu_get_filters @ 9 NONAME
@@ -202,14 +202,14 @@ EXPORTS
 	hildon_get_password_dialog_set_max_characters @ 201 NONAME
 	hildon_get_password_dialog_set_message @ 202 NONAME
 	hildon_gtk_button_new @ 203 NONAME
-	hildon_gtk_entry_set_placeholder_text @ 204 NONAME
+	hildon_gtk_entry_set_placeholder_text @ 204 NONAME ABSENT
 	hildon_gtk_hscale_new @ 205 NONAME
 	hildon_gtk_init @ 206 NONAME
-	hildon_gtk_input_mode_get_type @ 207 NONAME
+	hildon_gtk_input_mode_get_type @ 207 NONAME ABSENT
 	hildon_gtk_menu_new @ 208 NONAME
 	hildon_gtk_radio_button_new @ 209 NONAME
 	hildon_gtk_radio_button_new_from_widget @ 210 NONAME
-	hildon_gtk_text_view_set_placeholder_text @ 211 NONAME
+	hildon_gtk_text_view_set_placeholder_text @ 211 NONAME ABSENT
 	hildon_gtk_toggle_button_new @ 212 NONAME
 	hildon_gtk_vscale_new @ 213 NONAME
 	hildon_gtk_window_enable_zoom_keys @ 214 NONAME
@@ -253,7 +253,7 @@ EXPORTS
 	hildon_login_dialog_new @ 252 NONAME
 	hildon_login_dialog_new_with_default @ 253 NONAME
 	hildon_login_dialog_set_message @ 254 NONAME
-	hildon_mode_get_type @ 255 NONAME
+	hildon_mode_get_type @ 255 NONAME ABSENT
 	hildon_movement_direction_get_type @ 256 NONAME
 	hildon_movement_mode_get_type @ 257 NONAME
 	hildon_note_get_type @ 258 NONAME
@@ -355,7 +355,7 @@ EXPORTS
 	hildon_set_password_dialog_new_with_default @ 354 NONAME
 	hildon_set_password_dialog_set_message @ 355 NONAME
 	hildon_size_request_policy_get_type @ 356 NONAME
-	hildon_size_type_get_type @ 357 NONAME
+	hildon_size_type_get_type @ 357 NONAME ABSENT
 	hildon_sort_dialog_add_sort_key @ 358 NONAME
 	hildon_sort_dialog_add_sort_key_reversed @ 359 NONAME
 	hildon_sort_dialog_get_sort_key @ 360 NONAME
@@ -458,7 +458,7 @@ EXPORTS
 	hildon_touch_selector_unblock_changed @ 457 NONAME
 	hildon_touch_selector_unselect_all @ 458 NONAME
 	hildon_touch_selector_unselect_iter @ 459 NONAME
-	hildon_ui_mode_get_type @ 460 NONAME
+	hildon_ui_mode_get_type @ 460 NONAME ABSENT
 	hildon_volumebar_get_adjustment @ 461 NONAME
 	hildon_volumebar_get_level @ 462 NONAME
 	hildon_volumebar_get_mute @ 463 NONAME
@@ -541,3 +541,26 @@ EXPORTS
 	XDeleteProperty @ 540 NONAME
 	XSetTransientForHint @ 541 NONAME
 	XDefaultRootWindow @ 542 NONAME
+	gconf_client_get_type @ 543 NONAME
+	gconf_client_add_dir @ 544 NONAME
+	gconf_client_remove_dir @ 545 NONAME
+	gconf_client_clear_cache @ 546 NONAME
+	gconf_client_dir_exists @ 547 NONAME
+	gconf_client_get_bool @ 548 NONAME
+	gconf_client_get_int @ 549 NONAME
+	gconf_client_get_string @ 550 NONAME
+	gconf_client_notify_remove @ 551 NONAME
+	gconf_client_recursive_unset @ 552 NONAME
+	gconf_client_set_bool @ 553 NONAME
+	gconf_client_set_int @ 554 NONAME
+	gconf_value_get_bool @ 555 NONAME
+	gconf_value_get_int @ 556 NONAME
+	ca_context_change_props @ 557 NONAME
+	ca_context_create @ 558 NONAME
+	ca_context_destroy @ 559 NONAME
+	ca_context_open @ 560 NONAME
+	ca_context_play_full @ 561 NONAME
+	ca_proplist_create @ 562 NONAME
+	ca_proplist_destroy @ 563 NONAME
+	ca_proplist_sets @ 564 NONAME
+	ca_strerror @ 565 NONAME

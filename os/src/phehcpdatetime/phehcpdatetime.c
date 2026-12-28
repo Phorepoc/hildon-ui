@@ -1,8 +1,8 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* phehcpdatetime.c -- OURS, a minimal STAND-IN: the "Date and time" applet of the Hildon control panel, on the real plug-in interface (hildon-cp-plugin-interface.h).
+/* phehcpdatetime.c -- the "Date and time" applet of the Hildon control panel, on the real plug-in interface (hildon-cp-plugin-interface.h).
  * It sets the system's date, time and 12/24-hour clock through the Symbian calls the Symbian clock settings use (phehcpdatetime_sym.cpp: User::SetHomeTime, TLocale).
- * Replaced by Leste's applet-datetime (GPL-3) once a clockd bridge exists (docs hildon-port.md 7.104). */
+ * Replaced by Leste's applet-datetime (GPL-3) once a clockd bridge exists. */
 #include <gtk/gtk.h>
 #include <hildon/hildon.h>
 #include "hildon-cp-plugin-interface.h"

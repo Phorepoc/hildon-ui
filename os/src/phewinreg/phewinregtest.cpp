@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phewinregtest.cpp -- the window registry's self test (hildon-port.md C4): an "application" session registers a window
+// phewinregtest.cpp -- the window registry's self test: an "application" session registers a window
 // and a transient dialog, publishes a real CFbsBitmap as the window's content; a "frame" session waits for the changes,
 // lists the windows, duplicates the bitmap by its handle (what the compositor's import does) and reads a pixel back; then
 // the application session closes and its windows must go. Prints "[phewinregtest] PASS" or the first failure.
@@ -16,6 +16,53 @@ static TInt ListAll(RPheWinReg& aReg, TPheWinInfo* aOut, TInt aMax)
 	{
 	TPtr8 p((TUint8*)aOut, 0, aMax * sizeof(TPheWinInfo));
 	return aReg.List(p);
+	}
+
+// ContentNext names the window with a new frame: each subscribed one in turn, never one without a subscription
+static TInt ContentNextTest()
+	{
+	TInt up = 0;
+	RPheWinReg app, frame;
+	CHECK(app.Connect() == KErrNone);
+	CHECK(frame.Connect() == KErrNone);
+	CHECK(RProperty::Get(TUid::Uid(KPheWinRegPropertyCat), KPheWinRegPropertyUp, up) == KErrNone && up == 1);
+	TPheWinInfo w[3];
+	for (TInt i = 0; i < 3; ++i)
+		{
+		w[i].iGeometry = TRect(TPoint(0, 0), TSize(100, 100));
+		CHECK(app.Register(w[i]) == KErrNone);
+		if (i < 2)
+			CHECK(frame.Subscribe(w[i].iId, EPheWinWatch) == KErrNone);
+		app.Content(w[i].iId, 0, TRect(0, 0, 100, 100), 100 + i);		// the token's first frame: a change of the list, not of the content
+		}
+	TRequestStatus st, busy;
+	frame.ContentNext(st);
+	frame.ContentNext(busy);
+	User::WaitForRequest(busy);
+	CHECK(busy.Int() == KErrInUse);
+	app.Content(w[2].iId, 0, TRect(0, 0, 100, 100), 102);				// nobody subscribed to this one
+	CHECK(st == KRequestPending);
+	app.Content(w[1].iId, 0, TRect(0, 0, 100, 100), 101);
+	User::WaitForRequest(st);
+	CHECK(st.Int() == w[1].iId);
+	for (TInt i = 0; i < 3; ++i)										// three frames of one, one of the other: each named once, in turn
+		app.Content(w[1].iId, 0, TRect(0, 0, 100, 100), 101);
+	app.Content(w[0].iId, 0, TRect(0, 0, 100, 100), 100);
+	frame.ContentNext(st);
+	User::WaitForRequest(st);
+	CHECK(st.Int() == w[0].iId);
+	frame.ContentNext(st);
+	User::WaitForRequest(st);
+	CHECK(st.Int() == w[1].iId);
+	frame.ContentNext(st);
+	CHECK(st == KRequestPending);
+	frame.ContentNextCancel();
+	User::WaitForRequest(st);
+	CHECK(st.Int() == KErrCancel);
+	frame.Close();
+	app.Close();
+	RDebug::Printf("[phewinregtest] content next PASS");
+	return KErrNone;
 	}
 
 static TInt Run()
@@ -272,7 +319,7 @@ static TInt PingTest(const TDesC& aTitle, const TDesC& aHang)
 	return r;
 	}
 
-// phewinregtest apps: the launch API's app list (hildon-port.md 7.51.23), a few lines
+// phewinregtest apps: the launch API's app list, a few lines
 // phewinregtest open <hex uid>: Open (raise or start), twice when "twice" follows
 static TInt AppsTest()
 	{
@@ -353,7 +400,9 @@ GLDEF_C TInt E32Main()
 		delete cleanup;
 		return c;
 		}
-	const TInt r = Run();
+	TInt r = Run();
+	if (r == KErrNone)
+		r = ContentNextTest();
 	delete cleanup;
 	return r;
 	}

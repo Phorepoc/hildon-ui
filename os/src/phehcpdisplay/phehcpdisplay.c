@@ -1,8 +1,8 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* phehcpdisplay.c -- OURS, a minimal STAND-IN: the "Display" applet of the Hildon control panel, on the real plug-in interface (hildon-cp-plugin-interface.h).
+/* phehcpdisplay.c -- the "Display" applet of the Hildon control panel, on the real plug-in interface (hildon-cp-plugin-interface.h).
  * It sets how long the screen light stays on, the central repository key the Symbian display settings change (phehcpdisplay_sym.cpp).
- * Replaced by Leste's osso-applet-display once an MCE bridge exists (docs hildon-port.md 7.104). */
+ * Replaced by Leste's osso-applet-display once an MCE bridge exists. */
 #include <gtk/gtk.h>
 #include <hildon/hildon.h>
 #include "hildon-cp-plugin-interface.h"

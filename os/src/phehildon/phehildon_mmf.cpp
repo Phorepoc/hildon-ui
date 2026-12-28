@@ -67,7 +67,8 @@ extern "C" int phe_audio_play_file(const char* aPath, PheAudioDone aDone, void* 
 	p->iDone = aDone; p->iUser = aUser; p->iPlayer = 0; p->iError = KErrNone;
 	RDebug::Printf("[phecanberra] playing %S", &p->iPath);
 	RThread th;
-	TInt r = th.Create(_L(""), PlayThread, 0x4000, 0x1000, 0x100000, p, EOwnerProcess);
+	// (on the caller's heap: the thread frees p, and the done callback what the caller allocated)
+	TInt r = th.Create(_L(""), PlayThread, 0x4000, &User::Heap(), p, EOwnerProcess);
 	if (r != KErrNone) { delete p; return r; }
 	th.Resume();
 	th.Close();

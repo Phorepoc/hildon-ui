@@ -1,6 +1,6 @@
 /* Copyright The Phorepoc Authors */
 /* SPDX-License-Identifier: BSD-2-Clause */
-/* phehomestatus.c -- OURS: a device status home widget for the Hildon Home (phehome): free memory and free storage on C:, each as a
+/* phehomestatus.c -- a device status home widget for the Hildon Home (phehome): free memory and free storage on C:, each as a
  * number and a bar, refreshed every 30 s. An HDHomePluginItem of libhildondesktop like every Maemo home widget; the values come from HAL and
  * the file server (phehomestatus_sym.cpp). Drawn in code (cairo + pango). */
 #include <gtk/gtk.h>

@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehcpdatetime.mmp -- OURS: the Date and time applet of the Hildon control panel (a minimal stand-in, docs hildon-port.md 7.104). Code = prebuilt archive libphehcpdatetime.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehcpdatetime_sym.cpp);
+// phehcpdatetime.mmp -- the Date and time applet of the Hildon control panel. Code = prebuilt archive libphehcpdatetime.a (recipes/build_hcp_x32.sh) + the Symbian calls (phehcpdatetime_sym.cpp);
 // its exports (execute / save_state) are looked up by name through resource/gmodule/phehcpdatetime.sym (GModule, glib-symbian).
 TARGET			phehcpdatetime.dll
 TARGETTYPE		dll

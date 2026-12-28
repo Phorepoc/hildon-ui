@@ -1,7 +1,7 @@
 // Copyright The Phorepoc Authors
 // SPDX-License-Identifier: BSD-2-Clause
 //
-// phehildondesktoptest.cpp -- the libhildondesktop test: heartbeat, shortcuts over GConf, a home plug-in item, the D-Bus connection (hildon-port.md 7.19)
+// phehildondesktoptest.cpp -- the libhildondesktop test: heartbeat, shortcuts over GConf, a home plug-in item, the D-Bus connection
 // All of the work is in phehildondesktoptest_demo.c, in phehildondesktoptest_main.c.
 #include <e32std.h>
 #include <e32base.h>
