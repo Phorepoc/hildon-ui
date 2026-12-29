@@ -51,7 +51,7 @@ FF="-O2 -g0 -w -fno-pic -I$SH/shims -I/glib/overlay -include /glib/overlay/phe_g
  -DGTK_DISABLE_DEPRECATION_WARNINGS -DGDK_DISABLE_DEPRECATION_WARNINGS -I$O -I$S -I$SH/shims -I$G -I$G/gdk -I/wk/gdk-x32 -I/wk/atk-$ATK_VER -I/wk/gtk-x32/inc $X32 \
  -I/wk/cairo-1.16.0/src -I/wk/cairo-x32/src -I/wk/pixman-0.42.2/pixman -I/wk/pango-1.40.14 -I/wk/pango-x32 -I/wk/harfbuzz-$HARFBUZZ_VER/src -I/wk/fontconfig-2.14.2 -I/wk/freetype-2.13.3/include -I/wk/gdk-pixbuf-2.36.12 -I/wk/pixbuf-x32 -I/wk/gtk-x32"
 # <hildon/hildon.h> style includes and <gtk/gtk.h>: symlink trees
-mkdir -p $O/inc; ln -sfn $S $O/inc/hildon
+mkdir -p $O/inc; ln -sfn "$(readlink -f $S)" $O/inc/hildon
 rm -f $O/*.o $O/errs.*; export CC FF O S SH
 # hildon-picker-dialog.c: its centring on the selection is done again after the resize pass (shims/phe_picker_center.h)
 one() { f=$1; x=; [ $f = hildon-picker-dialog ] && x="-include $SH/shims/phe_picker_center.h"; $CC $FF $x -I$O/inc -c $S/$f.c -o $O/$f.o 2> $O/errs.$f || echo "FAIL $f"; }
