@@ -28,7 +28,7 @@ jobs:
       - name: The pdk's release scripts
         run: |
           for f in next_version.sh commit_lint.sh; do
-            curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o "/tmp/$f" "https://raw.githubusercontent.com/${{ github.repository_owner }}/pdk/8b3dac1d1c64738963e4246ef769429228221af7/tools/ci/$f"
+            curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o "/tmp/$f" "https://raw.githubusercontent.com/${{ github.repository_owner }}/pdk/623bbdfbd82ecd5cfd17a0d23149a8afb000a7f5/tools/ci/$f"
           done
       - name: Conventional Commit subjects
         if: github.event_name == 'push'
@@ -42,7 +42,7 @@ jobs:
 
   package:
     needs: version
-    uses: Phorepoc/pdk/.github/workflows/package.yml@8b3dac1d1c64738963e4246ef769429228221af7
+    uses: Phorepoc/pdk/.github/workflows/package.yml@623bbdfbd82ecd5cfd17a0d23149a8afb000a7f5
     with:
       version: ${{ needs.version.outputs.version }}
     permissions:
